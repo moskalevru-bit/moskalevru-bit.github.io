@@ -1,0 +1,122 @@
+(() => {
+  "use strict";
+  const dataNode = document.getElementById("data");
+  if (!dataNode) return;
+  const D = JSON.parse(dataNode.textContent);
+  const cases = D.cases || [];
+  const $ = (id) => document.getElementById(id);
+
+  // Тексты
+  const first = (D.name || "Александр").split(" ")[0];
+  const initial = (D.name || "?").split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  const ava = D.photo ? `<img src="${D.photo}" alt="">` : `<b>${initial}</b>`;
+  const hello = $("hello");
+  if (hello) hello.innerHTML = `${ava}<span>Привет, меня зовут ${first}</span>`;
+  if ($("lead")) $("lead").textContent = D.lead || "Соберу готовое демо Вашего сайта до разговора - Вы смотрите, оцениваете и принимаете решение.";
+  if ($("worksNote")) $("worksNote").textContent = "Демонстрационные проекты: так выглядят сайты, которые я собираю для Вас. Направления и тематика бизнесов под любой запрос.";
+
+  // Сцена: планшет + два телефона, медленная смена
+  const fan = $("fan");
+  if (fan) {
+    fan.innerHTML = '<div class="device-stage" id="deviceStage"></div>';
+    const stage = $("deviceStage");
+    const stageCases = cases.filter((c) => c.mobile && c.desktop);
+    const visualCases = stageCases.length ? stageCases : cases;
+    let index = 0;
+    const cycle = () => {
+      if (!visualCases.length) return;
+      const tabletCase = visualCases[index % visualCases.length];
+      const leftCase = visualCases[(index + 1) % visualCases.length];
+      const rightCase = visualCases[(index + 2) % visualCases.length];
+      const tabletImage = tabletCase.desktop || tabletCase.mobile || "";
+      const leftImage = leftCase.mobile || leftCase.desktop || "";
+      const rightImage = rightCase.mobile || rightCase.desktop || "";
+      stage.innerHTML = `
+        <div class="tablet"><div class="tablet__screen"><img src="${tabletImage}" alt="${tabletCase.title || "Сайт"}"></div></div>
+        <div class="phone-fan phone-fan--left"><div class="phone-fan__screen"><img src="${leftImage}" alt="${leftCase.title || "Сайт"} на телефоне"></div></div>
+        <div class="phone-fan phone-fan--right"><div class="phone-fan__screen"><img src="${rightImage}" alt="${rightCase.title || "Сайт"} на телефоне"></div></div>`;
+      index += 1;
+    };
+    cycle();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setInterval(cycle, 8000);
+    }
+  }
+
+  // Иконки и ссылки
+  const icons = {
+    telegram: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.6l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.1c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-3.2-1.1-5.3-4.3-5.4-4.5-.2-.2-1.3-1.7-1.3-3.3s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.4z"/></svg>',
+    max: '<span class="max-mark" aria-hidden="true">MAX</span>'
+  };
+  const M = D.messengers || {};
+  const msg = D.message || "Здравствуйте! Хочу заказать сайт.";
+  const enc = encodeURIComponent(msg);
+  const links = [];
+  if (M.telegram) links.push({ k: "telegram", label: "Telegram", href: `https://t.me/${String(M.telegram).replace(/^@|https?:\/\/t\.me\//g, "")}?text=${enc}` });
+  if (M.whatsapp) links.push({ k: "whatsapp", label: "WhatsApp", href: `https://wa.me/${String(M.whatsapp).replace(/\D/g, "")}?text=${enc}` });
+  if (M.max) links.push({ k: "max", label: "MAX", href: M.max, copy: true });
+
+  const rail = document.createElement("aside");
+  rail.className = "messenger-rail";
+  rail.setAttribute("aria-label", "Написать в мессенджере");
+  rail.innerHTML = links.map((l) => `<a href="${l.href}" target="_blank" rel="noopener" data-network="${l.k}" title="${l.label}" ${l.copy ? "data-copy" : ""}>${icons[l.k]}<span class="sr-only">${l.label}</span></a>`).join("");
+  document.body.appendChild(rail);
+
+  document.querySelectorAll(".cta a").forEach((a) => {
+    const href = a.href || "";
+    if (href.includes("t.me/")) a.dataset.network = "telegram";
+    else if (href.includes("wa.me/")) a.dataset.network = "whatsapp";
+    else if (href.includes("max.ru/")) {
+      a.dataset.network = "max";
+      a.innerHTML = `${icons.max}<span>${a.textContent.trim() || "MAX"}</span>`;
+    }
+  });
+
+  // Частицы
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduced) {
+    const canvas = document.createElement("canvas");
+    canvas.id = "bg-particles";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.prepend(canvas);
+    const ctx = canvas.getContext("2d");
+    if (ctx) {
+      let w = 0, h = 0, dpr = 1;
+      const particles = [];
+      const count = () => (innerWidth < 700 ? 38 : 78);
+      const resize = () => {
+        dpr = Math.min(devicePixelRatio || 1, 2);
+        w = innerWidth; h = innerHeight;
+        canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+        canvas.style.width = w + "px"; canvas.style.height = h + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        particles.length = 0;
+        for (let i = 0; i < count(); i += 1) {
+          particles.push({
+            x: Math.random() * w, y: Math.random() * h,
+            r: Math.random() * 1.4 + .5,
+            vx: (Math.random() - .5) * .16, vy: (Math.random() - .5) * .16,
+            a: Math.random() * .35 + .12,
+            hue: Math.random() < .45 ? "255,255,255" : (Math.random() < .5 ? "126,86,255" : "199,154,255"),
+          });
+        }
+      };
+      const tick = () => {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of particles) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < -10) p.x = w + 10; if (p.x > w + 10) p.x = -10;
+          if (p.y < -10) p.y = h + 10; if (p.y > h + 10) p.y = -10;
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(${p.hue},${p.a})`;
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      };
+      addEventListener("resize", resize, { passive: true });
+      resize(); requestAnimationFrame(tick);
+    }
+  }
+})();
