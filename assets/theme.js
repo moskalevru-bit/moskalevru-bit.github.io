@@ -15,7 +15,7 @@
   if ($("lead")) $("lead").textContent = D.lead || "Соберу готовое демо Вашего сайта до разговора - Вы смотрите, оцениваете и принимаете решение.";
   if ($("worksNote")) $("worksNote").textContent = "Демонстрационные проекты: так выглядят сайты, которые я собираю для Вас. Направления и тематика бизнесов под любой запрос.";
 
-  // Сцена: планшет + два телефона, медленная смена
+  // Сцена: планшет + три телефона, живая смена
   const fan = $("fan");
   if (fan) {
     fan.innerHTML = '<div class="device-stage" id="deviceStage"></div>';
@@ -27,19 +27,22 @@
       if (!visualCases.length) return;
       const tabletCase = visualCases[index % visualCases.length];
       const leftCase = visualCases[(index + 1) % visualCases.length];
-      const rightCase = visualCases[(index + 2) % visualCases.length];
+      const centerCase = visualCases[(index + 2) % visualCases.length];
+      const rightCase = visualCases[(index + 3) % visualCases.length];
       const tabletImage = tabletCase.desktop || tabletCase.mobile || "";
       const leftImage = leftCase.mobile || leftCase.desktop || "";
+      const centerImage = centerCase.mobile || centerCase.desktop || "";
       const rightImage = rightCase.mobile || rightCase.desktop || "";
       stage.innerHTML = `
         <div class="tablet"><div class="tablet__screen"><img src="${tabletImage}" alt="${tabletCase.title || "Сайт"}"></div></div>
-        <div class="phone-fan phone-fan--left"><div class="phone-fan__screen"><img src="${leftImage}" alt="${leftCase.title || "Сайт"} на телефоне"></div></div>
-        <div class="phone-fan phone-fan--right"><div class="phone-fan__screen"><img src="${rightImage}" alt="${rightCase.title || "Сайт"} на телефоне"></div></div>`;
+        <div class="phone-fan phone-fan--left"><div class="phone-fan__screen"><img style="--dur:22s" src="${leftImage}" alt="${leftCase.title || "Сайт"} на телефоне"></div></div>
+        <div class="phone-fan phone-fan--center"><div class="phone-fan__screen"><img style="--dur:26s" src="${centerImage}" alt="${centerCase.title || "Сайт"} на телефоне"></div></div>
+        <div class="phone-fan phone-fan--right"><div class="phone-fan__screen"><img style="--dur:30s" src="${rightImage}" alt="${rightCase.title || "Сайт"} на телефоне"></div></div>`;
       index += 1;
     };
     cycle();
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setInterval(cycle, 8000);
+      setInterval(cycle, 5200);
     }
   }
 
@@ -47,7 +50,7 @@
   const icons = {
     telegram: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.6l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>',
     whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.1c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-3.2-1.1-5.3-4.3-5.4-4.5-.2-.2-1.3-1.7-1.3-3.3s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.4z"/></svg>',
-    max: '<span class="max-mark" aria-hidden="true">MAX</span>'
+    max: '<img class="max-logo" src="assets/max-logo.png" alt="MAX">'
   };
   const M = D.messengers || {};
   const msg = D.message || "Здравствуйте! Хочу заказать сайт.";
@@ -85,7 +88,7 @@
     if (ctx) {
       let w = 0, h = 0, dpr = 1;
       const particles = [];
-      const count = () => (innerWidth < 700 ? 38 : 78);
+      const count = () => (innerWidth < 700 ? 74 : 160);
       const resize = () => {
         dpr = Math.min(devicePixelRatio || 1, 2);
         w = innerWidth; h = innerHeight;
@@ -96,24 +99,30 @@
         for (let i = 0; i < count(); i += 1) {
           particles.push({
             x: Math.random() * w, y: Math.random() * h,
-            r: Math.random() * 1.4 + .5,
-            vx: (Math.random() - .5) * .16, vy: (Math.random() - .5) * .16,
-            a: Math.random() * .35 + .12,
-            hue: Math.random() < .45 ? "255,255,255" : (Math.random() < .5 ? "126,86,255" : "199,154,255"),
+            r: Math.random() * 2.6 + 1.4,
+            vx: (Math.random() - .5) * .24, vy: (Math.random() - .5) * .24,
+            a: Math.random() * .5 + .28,
+            phase: Math.random() * Math.PI * 2,
+            hue: Math.random() < .38 ? "255,255,255" : (Math.random() < .55 ? "92,55,210" : "154,112,255"),
           });
         }
       };
       const tick = () => {
         ctx.clearRect(0, 0, w, h);
+        const t = performance.now() / 2600;
         for (const p of particles) {
           p.x += p.vx; p.y += p.vy;
-          if (p.x < -10) p.x = w + 10; if (p.x > w + 10) p.x = -10;
-          if (p.y < -10) p.y = h + 10; if (p.y > h + 10) p.y = -10;
+          if (p.x < -12) p.x = w + 12; if (p.x > w + 12) p.x = -12;
+          if (p.y < -12) p.y = h + 12; if (p.y > h + 12) p.y = -12;
+          const twinkle = .72 + .28 * Math.sin(t + p.phase);
           ctx.beginPath();
-          ctx.fillStyle = `rgba(${p.hue},${p.a})`;
+          ctx.fillStyle = `rgba(${p.hue},${p.a * twinkle})`;
+          ctx.shadowBlur = p.r > 2.4 ? 10 : 4;
+          ctx.shadowColor = `rgba(${p.hue},.35)`;
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fill();
         }
+        ctx.shadowBlur = 0;
         requestAnimationFrame(tick);
       };
       addEventListener("resize", resize, { passive: true });
