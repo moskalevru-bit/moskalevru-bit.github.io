@@ -44,6 +44,7 @@ body::before {
 .top, main, footer, .toast { position: relative; z-index: 2; }
 .top { z-index: 20; background: rgba(255,255,255,.56); border-bottom: 1px solid rgba(97, 71, 152, .12); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
 .top.scrolled { background: rgba(255,255,255,.72); }
+.top .btn { background: linear-gradient(135deg, var(--accent), #a35cff); border-color: transparent; color: #fff; }
 .brand { font-family: var(--display); font-weight: 400; letter-spacing: .01em; }
 .brand i, .hello b { background: linear-gradient(135deg, #7a4dff, #b96cff); }
 .hello { background: rgba(255,255,255,.58); border: 1px solid rgba(122,77,255,.16); box-shadow: 0 8px 24px -14px rgba(88,49,160,.35); }
