@@ -74,6 +74,7 @@
   });
 
   // Частицы
+  document.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = "eager"; });
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduced) {
     const canvas = document.createElement("canvas");
