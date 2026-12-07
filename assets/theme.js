@@ -88,6 +88,7 @@
     if (ctx) {
       let w = 0, h = 0, dpr = 1;
       const particles = [];
+      const pointer = { x: innerWidth * .5, y: innerHeight * .45, active: false };
       const count = () => (innerWidth < 700 ? 74 : 160);
       const resize = () => {
         dpr = Math.min(devicePixelRatio || 1, 2);
@@ -100,17 +101,41 @@
           particles.push({
             x: Math.random() * w, y: Math.random() * h,
             r: Math.random() * 2.6 + 1.4,
-            vx: (Math.random() - .5) * .24, vy: (Math.random() - .5) * .24,
+            vx: (Math.random() - .5) * .2, vy: (Math.random() - .5) * .2,
             a: Math.random() * .5 + .28,
             phase: Math.random() * Math.PI * 2,
             hue: Math.random() < .38 ? "255,255,255" : (Math.random() < .55 ? "92,55,210" : "154,112,255"),
           });
         }
       };
+      const followPointer = (event) => {
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        pointer.active = true;
+      };
+      addEventListener("pointermove", followPointer, { passive: true });
+      addEventListener("pointerdown", followPointer, { passive: true });
+      addEventListener("pointerleave", () => { pointer.active = false; });
       const tick = () => {
         ctx.clearRect(0, 0, w, h);
         const t = performance.now() / 2600;
         for (const p of particles) {
+          if (pointer.active) {
+            const dx = pointer.x - p.x;
+            const dy = pointer.y - p.y;
+            const dist = Math.max(1, Math.hypot(dx, dy));
+            const pull = Math.max(-.18, Math.min(.26, (dist - 64) * .0011));
+            p.vx += (dx / dist) * pull;
+            p.vy += (dy / dist) * pull;
+            p.vx += (-dy / dist) * .042;
+            p.vy += (dx / dist) * .042;
+          } else {
+            p.vx += Math.cos(p.phase + t * .7) * .0025;
+            p.vy += Math.sin(p.phase + t * .6) * .0025;
+          }
+          p.vx *= .945; p.vy *= .945;
+          const speed = Math.hypot(p.vx, p.vy);
+          if (speed > 3.8) { p.vx = (p.vx / speed) * 3.8; p.vy = (p.vy / speed) * 3.8; }
           p.x += p.vx; p.y += p.vy;
           if (p.x < -12) p.x = w + 12; if (p.x > w + 12) p.x = -12;
           if (p.y < -12) p.y = h + 12; if (p.y > h + 12) p.y = -12;

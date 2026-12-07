@@ -71,7 +71,7 @@ h1 em { color: #171321 !important; }
   box-shadow: 0 40px 70px -35px rgba(48, 29, 84, .72), inset 0 0 0 1px rgba(255,255,255,.16);
   transform: perspective(1100px) rotateY(-4deg) rotateX(2deg);
 }
-.tablet::before { content: ""; position: absolute; width: 26px; height: 26px; border-radius: 50%; top: 50%; right: -16px; transform: translateY(-50%); background: #211b2e; border: 1px solid rgba(255,255,255,.14); }
+.tablet::before { content: ""; position: absolute; width: 0; height: 0; }
 .tablet__screen { width: 100%; height: 100%; overflow: hidden; border-radius: 16px; background: #f5edff; }
 .tablet__screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 .phone-fan {
@@ -79,8 +79,8 @@ h1 em { color: #171321 !important; }
   padding: 5px; border-radius: 22px; background: linear-gradient(145deg, #221b2f, #0d0a14);
   box-shadow: 0 26px 40px -20px rgba(33, 19, 62, .65), inset 0 0 0 1px rgba(255,255,255,.2);
 }
-.phone-fan--left { left: 0; transform: rotate(-8deg); z-index: 3; }
-.phone-fan--right { right: 0; transform: rotate(8deg); z-index: 3; }
+.phone-fan--left { left: 8%; transform: rotate(-8deg); z-index: 3; }
+.phone-fan--right { right: 8%; transform: rotate(8deg); z-index: 3; }
 .phone-fan--center { left: 50%; transform: translateX(-50%) translateY(2%); z-index: 5; width: clamp(108px, 13.5vw, 145px); }
 .phone-fan__screen { width: 100%; height: 100%; border-radius: 16px; overflow: hidden; background: #f5edff; position: relative; }
 .phone-fan__screen img { position: absolute; left: 0; top: 0; width: 100%; height: auto; min-height: 100%; object-fit: cover; object-position: top; display: block; animation: scrollshot var(--dur, 24s) ease-in-out infinite alternate; animation-play-state: running; will-change: transform; }
@@ -132,8 +132,8 @@ footer { border-top: 1px solid rgba(97,71,152,.13); }
   .tablet { top: 4%; left: 3%; right: 3%; }
   .phone-fan { width: 82px; bottom: 0; }
   .phone-fan--center { width: 92px; }
-  .phone-fan--left { left: -3px; }
-  .phone-fan--right { right: -3px; }
+  .phone-fan--left { left: 0; }
+  .phone-fan--right { right: 0; }
   .messenger-rail { right: 8px; gap: 7px; }
   .messenger-rail a { width: 43px; height: 43px; }
   .messenger-rail svg { width: 20px; height: 20px; }
