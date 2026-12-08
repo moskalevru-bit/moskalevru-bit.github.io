@@ -10,7 +10,7 @@
   const first = (D.name || "Александр").split(" ")[0];
   const initial = (D.name || "?").split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   const ava = D.photo ? `<img src="${D.photo}" alt="">` : `<b>${initial}</b>`;
-  const hat = '<svg class="santa-hat" viewBox="0 0 100 80" aria-hidden="true"><path d="M18 55C20 29 39 11 57 15c17 4 23 18 25 33 3 6 8 6 11 1 1 14-12 22-29 17-15-5-31-7-46-11Z" fill="#d62839"/><path d="M10 51c20-8 44-3 70 3 8 2 13 2 17-2 0 12-13 20-28 17-21-4-39-7-59-18Z" fill="#fbf8ff"/><path d="M8 51c20-8 45-3 69 3 9 2 14 1 18-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="92" cy="47" r="9" fill="#fff"/></svg>';
+  const hat = '<img class="santa-hat" src="assets/santa-hat.webp" alt="">';
   const hello = $("hello");
   if (hello) hello.innerHTML = `${ava}${hat}<span>Привет, меня зовут ${first}</span>`;
   if ($("lead")) $("lead").textContent = D.lead || "Соберу готовое демо Вашего сайта до разговора - Вы смотрите, оцениваете и принимаете решение.";
