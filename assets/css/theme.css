@@ -1,4 +1,4 @@
-/* Новая тема витрины: лавандовый градиент, Prata + Manrope, стеклянные блоки. */
+/* Новая тема витрины: лавандовый градиент, Manrope, стеклянные блоки. */
 :root {
   --paper: rgba(255, 255, 255, .58);
   --line: rgba(85, 62, 135, .16);
@@ -8,7 +8,7 @@
   --soft: rgba(255, 255, 255, .46);
   --accent: #7a4dff;
   --accent-2: #b96cff;
-  --display: "Prata", Georgia, serif;
+  --display: "Manrope", system-ui, sans-serif;
   --body: "Manrope", system-ui, sans-serif;
   --r: 26px;
   --tg: #229ed9;
@@ -40,20 +40,24 @@ body::before {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  opacity: .64;
+  opacity: .72;
 }
 .top, main, footer, .toast { position: relative; z-index: 2; }
 .top { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.56); border-bottom: 1px solid rgba(97, 71, 152, .12); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
 .top.scrolled { background: rgba(255,255,255,.72); }
 .top .btn { background: linear-gradient(135deg, var(--accent), #a35cff); border-color: transparent; color: #fff; }
-.brand { font-family: var(--display); font-weight: 400; letter-spacing: .01em; }
+.brand { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; }
 .brand i, .hello b { background: linear-gradient(135deg, #7a4dff, #b96cff); }
-.hello { background: rgba(255,255,255,.58); border: 1px solid rgba(122,77,255,.16); box-shadow: 0 8px 24px -14px rgba(88,49,160,.35); }
-h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -.015em; }
-h1, h1 em { color: #171321 !important; font-weight: 600; }
+.hello { position: relative; overflow: visible; background: rgba(255,255,255,.58); border: 1px solid rgba(122,77,255,.16); box-shadow: 0 8px 24px -14px rgba(88,49,160,.35); }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.045em; }
+h1, h1 em { color: #171321 !important; font-weight: 800; }
 h1 em { color: #171321 !important; }
 .eyebrow { color: var(--accent); letter-spacing: .13em; }
 .lead { color: var(--ink-2); }
+.ny-offer { margin: 16px 0 0; color: #d21f2b; font-size: clamp(17px, 2vw, 22px); font-weight: 800; letter-spacing: -.025em; }
+.santa-hat { position: absolute; width: 58px; height: 50px; left: 22px; top: -31px; z-index: 4; transform: rotate(-16deg); filter: drop-shadow(0 5px 7px rgba(103, 24, 49, .25)); animation: hatBob 4s ease-in-out infinite; }
+@keyframes hatBob { 0%,100% { transform: rotate(-16deg) translateY(0); } 50% { transform: rotate(-13deg) translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .santa-hat { animation: none; } }
 .facts b { font-family: var(--body); font-weight: 800; font-variant-numeric: lining-nums tabular-nums; }
 .btn { border-radius: 999px; font-family: var(--body); }
 .btn-main { background: linear-gradient(135deg, var(--accent), #a35cff); color: #fff; box-shadow: 0 14px 28px -16px rgba(88,49,160,.7); }
@@ -98,7 +102,7 @@ h1 em { color: #171321 !important; }
 .faq-block { margin-top: 12px; }
 .faq-list { display: grid; gap: 10px; }
 .faq-item { background: rgba(255,255,255,.42); border: 1px solid rgba(255,255,255,.6); border-radius: 18px; padding: 0 20px; }
-.faq-item summary { cursor: pointer; list-style: none; position: relative; padding: 18px 32px 18px 0; font-family: var(--display); font-size: clamp(16px, 1.8vw, 21px); }
+.faq-item summary { cursor: pointer; list-style: none; position: relative; padding: 18px 32px 18px 0; font-family: var(--body); font-weight: 800; font-size: clamp(16px, 1.8vw, 21px); letter-spacing: -.025em; }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item summary::after { content: "+"; position: absolute; right: 2px; top: 14px; font-family: var(--body); font-size: 24px; font-weight: 300; color: var(--accent); }
 .faq-item[open] summary::after { content: "−"; }
@@ -140,6 +144,7 @@ footer { border-top: 1px solid rgba(97,71,152,.13); }
   .messenger-rail .max-logo { width: 23px; height: 23px; }
   .case { padding: 16px; border-radius: 20px; }
   .faq-item { padding: 0 15px; }
+  .santa-hat { width: 46px; height: 40px; left: 14px; top: -25px; }
 }
 @media (max-width: 520px) {
   .messenger-rail { top: auto; bottom: 84px; transform: none; }

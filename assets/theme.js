@@ -10,8 +10,9 @@
   const first = (D.name || "Александр").split(" ")[0];
   const initial = (D.name || "?").split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   const ava = D.photo ? `<img src="${D.photo}" alt="">` : `<b>${initial}</b>`;
+  const hat = '<svg class="santa-hat" viewBox="0 0 100 80" aria-hidden="true"><path d="M18 55C20 29 39 11 57 15c17 4 23 18 25 33 3 6 8 6 11 1 1 14-12 22-29 17-15-5-31-7-46-11Z" fill="#d62839"/><path d="M10 51c20-8 44-3 70 3 8 2 13 2 17-2 0 12-13 20-28 17-21-4-39-7-59-18Z" fill="#fbf8ff"/><path d="M8 51c20-8 45-3 69 3 9 2 14 1 18-3" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="92" cy="47" r="9" fill="#fff"/></svg>';
   const hello = $("hello");
-  if (hello) hello.innerHTML = `${ava}<span>Привет, меня зовут ${first}</span>`;
+  if (hello) hello.innerHTML = `${ava}${hat}<span>Привет, меня зовут ${first}</span>`;
   if ($("lead")) $("lead").textContent = D.lead || "Соберу готовое демо Вашего сайта до разговора - Вы смотрите, оцениваете и принимаете решение.";
   if ($("worksNote")) $("worksNote").textContent = "Демонстрационные проекты: так выглядят сайты, которые я собираю для Вас. Направления и тематика бизнесов под любой запрос.";
 
@@ -89,7 +90,7 @@
       let w = 0, h = 0, dpr = 1;
       const particles = [];
       const pointer = { x: innerWidth * .5, y: innerHeight * .45, active: false };
-      const count = () => (innerWidth < 700 ? 100 : 260);
+      const count = () => (innerWidth < 700 ? 78 : 150);
       const resize = () => {
         dpr = Math.min(devicePixelRatio || 1, 2);
         w = innerWidth; h = innerHeight;
@@ -100,10 +101,12 @@
         for (let i = 0; i < count(); i += 1) {
           particles.push({
             x: Math.random() * w, y: Math.random() * h,
-            r: Math.random() * 2.8 + 1.2,
+            r: Math.random() * 4.4 + 3.2,
             vx: (Math.random() - .5) * .2, vy: (Math.random() - .5) * .2,
-            a: Math.random() * .55 + .3,
+            a: Math.random() * .5 + .38,
             phase: Math.random() * Math.PI * 2,
+            rot: Math.random() * Math.PI * 2,
+            spin: (Math.random() - .5) * .7,
             orbitR: 20 + Math.random() * 220,
             orbitAngle: Math.random() * Math.PI * 2,
             orbitSpeed: (Math.random() * .55 + .18) * (Math.random() < .5 ? -1 : 1),
@@ -144,12 +147,33 @@
           if (p.x < -12) p.x = w + 12; if (p.x > w + 12) p.x = -12;
           if (p.y < -12) p.y = h + 12; if (p.y > h + 12) p.y = -12;
           const twinkle = .72 + .28 * Math.sin(t + p.phase);
+          const alpha = p.a * twinkle;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot + t * p.spin);
+          ctx.strokeStyle = `rgba(${p.hue},${alpha})`;
+          ctx.fillStyle = `rgba(${p.hue},${alpha})`;
+          ctx.lineWidth = p.r > 5.2 ? 1.4 : 1;
+          ctx.lineCap = "round";
+          for (let arm = 0; arm < 6; arm += 1) {
+            ctx.rotate(Math.PI / 3);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, -p.r);
+            ctx.stroke();
+            if (p.r > 3.2) {
+              ctx.beginPath();
+              ctx.moveTo(0, -p.r * .58);
+              ctx.lineTo(-p.r * .3, -p.r * .82);
+              ctx.moveTo(0, -p.r * .58);
+              ctx.lineTo(p.r * .3, -p.r * .82);
+              ctx.stroke();
+            }
+          }
           ctx.beginPath();
-          ctx.fillStyle = `rgba(${p.hue},${p.a * twinkle})`;
-          ctx.shadowBlur = p.r > 2.4 ? 10 : 4;
-          ctx.shadowColor = `rgba(${p.hue},.35)`;
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.arc(0, 0, Math.max(.7, p.r * .16), 0, Math.PI * 2);
           ctx.fill();
+          ctx.restore();
         }
         ctx.shadowBlur = 0;
         requestAnimationFrame(tick);
