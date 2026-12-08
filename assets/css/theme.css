@@ -56,10 +56,10 @@ h1 em { color: #171321 !important; }
 .lead { color: var(--ink-2); }
 .ny-line { display: flex; align-items: center; gap: 0; margin-top: 16px; }
 .ny-offer { margin: 0; color: #d21f2b; font-size: clamp(17px, 2vw, 22px); font-weight: 800; letter-spacing: -.025em; }
-.ny-hat { width: 132px; height: auto; margin-left: 2px; transform: rotate(-7deg); filter: drop-shadow(0 6px 8px rgba(103, 24, 49, .22)); }
-.santa-hat { position: absolute; width: 78px; height: auto; left: -18px; top: -44px; z-index: 4; transform: rotate(-7deg); filter: drop-shadow(0 5px 7px rgba(103, 24, 49, .25)); }
+.ny-hat { width: 138px; height: auto; margin-left: 6px; transform: rotate(-2deg); filter: drop-shadow(0 6px 8px rgba(103, 24, 49, .22)); }
+.santa-hat { position: absolute; width: 84px; height: auto; left: -22px; top: -38px; z-index: 4; transform: rotate(-12deg); filter: drop-shadow(0 5px 7px rgba(103, 24, 49, .25)); }
 .chat { position: relative; overflow: visible; }
-.chat-hat { position: absolute; width: 94px; height: auto; top: -42px; left: -16px; z-index: 3; transform: rotate(-12deg); filter: drop-shadow(0 5px 7px rgba(103, 24, 49, .28)); }
+.chat-hat { position: absolute; width: 100px; height: auto; top: -36px; left: -20px; z-index: 3; transform: rotate(-12deg); filter: drop-shadow(0 5px 7px rgba(103, 24, 49, .28)); }
 .facts b { font-family: var(--body); font-weight: 800; font-variant-numeric: lining-nums tabular-nums; }
 .btn { border-radius: 999px; font-family: var(--body); }
 .btn-main { background: linear-gradient(135deg, var(--accent), #a35cff); color: #fff; box-shadow: 0 14px 28px -16px rgba(88,49,160,.7); }
@@ -146,9 +146,9 @@ footer { border-top: 1px solid rgba(97,71,152,.13); }
   .messenger-rail .max-logo { width: 23px; height: 23px; }
   .case { padding: 16px; border-radius: 20px; }
   .faq-item { padding: 0 15px; }
-  .santa-hat { width: 58px; top: -36px; left: -12px; }
-  .ny-hat { width: 86px; }
-  .chat-hat { width: 72px; top: -34px; left: -10px; }
+  .santa-hat { width: 62px; top: -31px; left: -14px; }
+  .ny-hat { width: 90px; }
+  .chat-hat { width: 78px; top: -30px; left: -12px; }
 }
 @media (max-width: 520px) {
   .messenger-rail { top: auto; bottom: 84px; transform: none; }
