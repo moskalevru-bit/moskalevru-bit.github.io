@@ -36,14 +36,14 @@ body::before {
 #bg-particles {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 3;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  opacity: .8;
+  opacity: .64;
 }
 .top, main, footer, .toast { position: relative; z-index: 2; }
-.top { z-index: 20; background: rgba(255,255,255,.56); border-bottom: 1px solid rgba(97, 71, 152, .12); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.top { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.56); border-bottom: 1px solid rgba(97, 71, 152, .12); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
 .top.scrolled { background: rgba(255,255,255,.72); }
 .top .btn { background: linear-gradient(135deg, var(--accent), #a35cff); border-color: transparent; color: #fff; }
 .brand { font-family: var(--display); font-weight: 400; letter-spacing: .01em; }
